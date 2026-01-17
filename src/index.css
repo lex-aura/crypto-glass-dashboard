@@ -1,0 +1,91 @@
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 20px; /* Adds breathing room on mobile */
+  background: radial-gradient(circle at top left, #1a1a2e, #16213e, #0f3460);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: white;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* The Glass Container */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 24px;
+  overflow: hidden; /* Keeps content inside rounded corners */
+}
+
+/* Layout: Mobile First (Stack vertically) */
+.dashboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+  }
+  
+  .dashboard-container {
+    width: 100%;
+    max-width: 1200px; 
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr; 
+    gap: 3rem;
+    padding: 3rem;
+  }
+}
+
+/* Interactive Elements */
+.coin-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #888;
+  width: 100%;
+}
+
+.coin-btn:hover {
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+
+.coin-btn.active {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+}
+
+.neon-text {
+  text-shadow: 0 0 20px rgba(var(--neon-color), 0.5);
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
